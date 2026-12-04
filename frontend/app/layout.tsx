@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const TITLE = "Chris Yoon — Senior SDET | Test Automation & Data Quality";
+const TITLE = "Chris Yoon — Small Business Solutions for Local Shops · Toronto";
 const DESCRIPTION =
-  "Senior SDET and Data Quality engineer in Toronto with 10+ years across test automation, data quality, and production reliability. Most recently Data QA Architect at theScore, where I designed the QA regression framework guarding millions of daily transactions.";
+  "Booking, payment, and membership systems for local shops in Toronto — designed and built by Chris Yoon, a Senior SDET with 10+ years in QA and data quality.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://onepercentbetter.dev"),
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Chris Yoon — Senior SDET | Test Automation & Data Quality",
+        alt: "Chris Yoon — Small Business Solutions for Local Shops · Toronto",
       },
     ],
   },

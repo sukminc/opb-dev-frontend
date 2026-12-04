@@ -46,7 +46,7 @@ const steps = [
   { icon: Repeat, title: "Come back", text: "Membership makes the second visit easy." },
 ];
 
-function BikeShopVisual() {
+export function BikeShopVisual() {
   return (
     <div className="rounded-3xl border border-[#223128] bg-[#0d130f] px-5 py-4">
       <div className="flex items-center justify-between">
@@ -69,7 +69,7 @@ function BikeShopVisual() {
   );
 }
 
-function CarWashVisual() {
+export function CarWashVisual() {
   const bays = [
     { name: "Bay 1", busy: true },
     { name: "Bay 2", busy: true },
