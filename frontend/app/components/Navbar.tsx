@@ -48,10 +48,10 @@ export default function Navbar() {
             Solutions
           </a>
           <a
-            href="#pricing"
+            href="/demo/my-bike"
             className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full px-1.5 text-xs text-[#9db3a5] sm:px-2 sm:text-sm transition-colors hover:text-[#4ade80]"
           >
-            Pricing
+            Demo
           </a>
           <a
             href="#experience"

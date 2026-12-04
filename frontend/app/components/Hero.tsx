@@ -1,10 +1,9 @@
-import { ArrowRight, KeyRound, Mail, MapPin, ShieldCheck, Tag } from "lucide-react";
-import { BikeShopVisual, CarWashVisual } from "./Solutions";
+import { ArrowRight, KeyRound, Mail, MapPin, ShieldCheck } from "lucide-react";
+import { BikeShopVisual } from "./Solutions";
 
 const trustChips = [
   { icon: ShieldCheck, text: "10+ years in QA & data" },
   { icon: MapPin, text: "Toronto-based" },
-  { icon: Tag, text: "From $1,500" },
   { icon: KeyRound, text: "You own your system" },
 ];
 
@@ -23,22 +22,21 @@ export default function Hero() {
         </div>
 
         <h1 className="mt-8 max-w-3xl text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.04em] text-[#e9f4ec] sm:text-[4rem]">
-          Booking, payment &amp; membership systems for{" "}
-          <span className="text-[#4ade80]">local shops.</span>
+          My Bikes — the app for{" "}
+          <span className="text-[#4ade80]">your local bike shop.</span>
         </h1>
 
         <p className="mt-6 max-w-2xl text-[1.05rem] leading-8 text-[#9db3a5] sm:text-[1.15rem]">
-          For bike shops, car washes, salons, and any local business still
-          running on phone calls, paper, and cash. Designed and built by a QA
-          engineer — 10+ years making systems that don&apos;t break.
+          Customers add their bikes, get sale and service alerts, and book
+          service in one tap. Built by a QA engineer who works in a bike shop.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a
-            href="#solutions"
+            href="/demo/my-bike"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-[#4ade80] bg-[#4ade80] px-5 py-3 text-sm font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
           >
-            See what I&apos;d build
+            See the live demo
             <ArrowRight size={16} />
           </a>
           <a
@@ -46,7 +44,7 @@ export default function Hero() {
             className="inline-flex items-center justify-center gap-2 rounded-full border border-[#2b4234] bg-[#0e1a12] px-5 py-3 text-sm font-medium text-[#d9ecdf] transition-colors hover:border-[#4ade80]"
           >
             <Mail size={15} />
-            Get in touch
+            Tell me about your shop
           </a>
         </div>
 
@@ -62,15 +60,13 @@ export default function Hero() {
           ))}
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div className="mt-8 max-w-xl">
           <BikeShopVisual />
-          <CarWashVisual />
         </div>
 
         <p className="mt-6 text-sm leading-7 text-[#9db3a5]">
-          Also a Senior SDET — 10+ years in test automation and data quality,
-          most recently Data QA Architect at theScore. The QA work is below;
-          the solutions are the point of this page.
+          Built by Chris Yoon — Senior SDET, 10+ years in test automation and
+          data quality. The QA work is below.
         </p>
       </div>
     </section>

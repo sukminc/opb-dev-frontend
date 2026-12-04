@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const TITLE = "Chris Yoon — Small Business Solutions for Local Shops · Toronto";
+const TITLE = "Chris Yoon — My Bikes: the app for local bike shops · Toronto";
 const DESCRIPTION =
-  "Booking, payment, and membership systems for local shops in Toronto — designed and built by Chris Yoon, a Senior SDET with 10+ years in QA and data quality.";
+  "My Bikes — the app for your local bike shop. Customers add their bikes, get sale and service alerts, and book service in one tap. Designed and built by Chris Yoon, a Senior SDET with 10+ years in QA and data quality.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://onepercentbetter.dev"),
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Chris Yoon — Small Business Solutions for Local Shops · Toronto",
+        alt: "Chris Yoon — My Bikes: the app for local bike shops · Toronto",
       },
     ],
   },

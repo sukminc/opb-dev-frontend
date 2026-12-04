@@ -2,9 +2,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Solutions from "./components/Solutions";
 import Process from "./components/Process";
-import Pricing from "./components/Pricing";
 import WhyMe from "./components/WhyMe";
-import Faq from "./components/Faq";
 import InquiryForm from "./components/InquiryForm";
 import Experience from "./components/Experience";
 import Skills from "./components/Skills";
@@ -19,9 +17,7 @@ export default function Home() {
       <Hero />
       <Solutions />
       <Process />
-      <Pricing />
       <WhyMe />
-      <Faq />
       <InquiryForm />
       <Experience />
       <Skills />

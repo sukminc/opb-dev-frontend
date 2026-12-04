@@ -19,7 +19,7 @@ const steps = [
   {
     icon: LifeBuoy,
     title: "Launch + monthly support",
-    text: "Hosting, updates, and fixes for $150–$200/mo. The system and the data stay yours.",
+    text: "Hosting, updates, and fixes included. The system and the data stay yours.",
   },
 ];
 
