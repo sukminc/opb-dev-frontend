@@ -27,8 +27,9 @@ export default function Hero() {
         </h1>
 
         <p className="mt-6 max-w-2xl text-[1.05rem] leading-8 text-[#9db3a5] sm:text-[1.15rem]">
-          Customers add their bikes, get sale and service alerts, and book
-          service in one tap. Built by a QA engineer who works in a bike shop.
+          Customers keep their bike&apos;s details in one place, request
+          service in one tap, and get reminders. Built by a QA engineer who
+          works in a bike shop.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
