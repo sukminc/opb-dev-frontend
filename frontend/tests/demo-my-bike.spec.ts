@@ -1,13 +1,14 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("My Bikes demo", () => {
-  test("login, add bikes from the catalog, and see sale and service alerts", async ({
+  test("login, add bikes, book a service, and see the shop inbox", async ({
     page,
   }) => {
     await page.goto("/demo/my-bike");
 
     await expect(page.locator("h1")).toContainText("My Bikes.");
     await expect(page.locator("main")).toContainText("Interactive demo");
+    await expect(page.locator("main")).not.toContainText("GEARS");
 
     await page.getByRole("button", { name: "Log in" }).click();
     await expect(page.getByTestId("bike-aethos")).toBeVisible();
@@ -22,15 +23,34 @@ test.describe("My Bikes demo", () => {
       .getByRole("button", { name: "I own this" })
       .click();
 
-    await page.getByTestId("tab-bikes").click();
-    await expect(page.getByTestId("mybike-aethos")).toContainText("Watching");
-    await expect(page.getByTestId("mybike-domane")).toContainText("Owned");
-
     await page.getByTestId("tab-alerts").click();
     await expect(page.locator("main")).toContainText("S-Works Aethos");
     await expect(page.locator("main")).toContainText("goes on sale");
-    await expect(page.locator("main")).toContainText("Domane AL 2");
-    await expect(page.locator("main")).toContainText("6-month check");
+
+    await page.getByTestId("tab-bikes").click();
+    await expect(page.getByTestId("mybike-domane")).toContainText("Owned");
+    await page
+      .getByTestId("mybike-domane")
+      .getByRole("button", { name: "Book service" })
+      .click();
+
+    await expect(page.locator("main")).toContainText("SN-2025-0417");
+    await page.getByRole("button", { name: /Full Tune-Up/ }).click();
+    await page.getByRole("button", { name: "Confirm booking" }).click();
+
+    await expect(page.locator("main")).toContainText("You're booked!");
+    await expect(page.locator("main")).toContainText("Email sent to the shop");
+    await expect(page.locator("main")).toContainText("SN-2025-0417");
+    await expect(page.locator("main")).toContainText("Shimano Claris");
+    await expect(page.locator("main")).toContainText("Alex Kim");
+
+    await page
+      .getByRole("button", { name: "See what the shop receives" })
+      .click();
+    await expect(page.locator("main")).toContainText("Shop inbox");
+    await expect(page.getByTestId("shop-booking-0")).toContainText("Alex Kim");
+    await expect(page.getByTestId("shop-booking-0")).toContainText("Domane AL 2");
+    await expect(page.getByTestId("shop-booking-0")).toContainText("Full Tune-Up");
   });
 
   test("brand filter narrows the catalog", async ({ page }) => {
