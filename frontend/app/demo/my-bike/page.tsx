@@ -37,17 +37,20 @@ type CatalogBike = {
   specs: string;
   serial: string;
   purchased: string;
+  image: string;
 };
 
-const brands = ["All", "Trek", "Specialized", "Giant", "Cannondale", "Rocky Mountain"];
+const brands = ["All", "Trek", "Specialized", "Giant", "Cannondale"];
 
+// Real bikes, real prices, real photos from the shop's public catalog
+// (shop.gearsbikeshop.com, verified Dec 4, 2026). Photos are the shop's own
+// catalog images, hotlinked from its public image CDN.
 const catalog: CatalogBike[] = [
-  { id: "domane", brand: "Trek", model: "Domane AL 2", type: "Road", price: 1599, salePrice: null, note: "Endurance road", specs: "Alpha 100 Series aluminum · Shimano Claris 2×8 · carbon fork", serial: "SN-2025-0417", purchased: "Aug 2025" },
-  { id: "allez", brand: "Specialized", model: "Allez", type: "Road", price: 1799, salePrice: null, note: "Entry road", specs: "E5 aluminum · Shimano Claris 2×8 · alloy fork", serial: "SN-2025-0523", purchased: "Mar 2025" },
-  { id: "aethos", brand: "Specialized", model: "S-Works Aethos", type: "Road", price: 12999, salePrice: null, note: "Dream bike — sale expected soon", specs: "FACT 10r carbon · SRAM Rival eTap AXS · Roval wheels", serial: "SN-2025-0611", purchased: "—" },
-  { id: "contend", brand: "Giant", model: "Contend AR 3", type: "Road", price: 1499, salePrice: 1299, note: "All-rounder road", specs: "ALUXX aluminum · Shimano Sora 2×9 · disc brakes", serial: "SN-2025-0730", purchased: "Jun 2025" },
-  { id: "synapse", brand: "Cannondale", model: "Synapse 1", type: "Road", price: 3299, salePrice: null, note: "Endurance road", specs: "SmartForm C2 alloy · Shimano 105 2×11 · carbon fork", serial: "SN-2025-0802", purchased: "May 2025" },
-  { id: "fusion", brand: "Rocky Mountain", model: "Fusion 10", type: "MTN", price: 949, salePrice: null, note: "Trail hardtail", specs: "6061 aluminum · Shimano Deore 1×10 · 120 mm fork", serial: "SN-2025-0914", purchased: "Jul 2025" },
+  { id: "domane", brand: "Trek", model: "Domane AL 2 Gen 4", type: "Road", price: 1499.99, salePrice: null, note: "Endurance road", specs: "100 Series Alpha Aluminum · Shimano Claris 8-speed · carbon fork", serial: "SN-2025-0417", purchased: "Aug 2025", image: "https://www.sefiles.net/images/library/large/trek-domane-al-2-gen-4-iv-1258665-2.png" },
+  { id: "allez", brand: "Specialized", model: "Allez", type: "Road", price: 1600, salePrice: 1449.99, note: "Entry road", specs: "E5 alloy · full carbon fork · disc brakes", serial: "SN-2025-0523", purchased: "Mar 2025", image: "https://www.sefiles.net/images/library/large/specialized-allez-e5-930808-1.png" },
+  { id: "aethos", brand: "Specialized", model: "S-Works Aethos 2", type: "Road", price: 18500, salePrice: 15999.99, note: "Dream bike — on sale now", specs: "FACT 12r carbon · Shimano Dura-Ace Di2 · Roval Alpinist CLX III", serial: "SN-2025-0611", purchased: "—", image: "https://www.sefiles.net/images/library/large/specialized-aethos-sw-di2-1246379-1.png" },
+  { id: "contend", brand: "Giant", model: "Contend AR 2", type: "Road", price: 1574.99, salePrice: null, note: "All-rounder road", specs: "ALUXX-grade aluminum · Shimano CUES 2×10 · Giant D-Fuse", serial: "SN-2025-0730", purchased: "Jun 2025", image: "https://www.sefiles.net/images/library/large/giant-contend-ar-2-can-1245537-1.png" },
+  { id: "synapse", brand: "Cannondale", model: "Synapse 1", type: "Road", price: 2799, salePrice: null, note: "Endurance road", specs: "SmartForm C2 alloy · Shimano 105 12-speed · DT Swiss R470", serial: "SN-2025-0802", purchased: "May 2025", image: "https://www.sefiles.net/images/library/large/cannondale-synapse-1-744954-11.png" },
 ];
 
 const services = [
@@ -64,6 +67,29 @@ type Booking = { bikeId: string; service: string; price: string; date: string; t
 
 function price(n: number) {
   return `$${n.toLocaleString("en-CA")}`;
+}
+
+// Real catalog photo from the shop's public image CDN. If the photo ever
+// fails to load, show the bike icon in its place — the img stays in the DOM
+// so the card never silently loses its photo slot.
+function BikePhoto({ bike, className }: { bike: CatalogBike; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className={`relative ${className ?? "h-28"}`}>
+      <img
+        src={bike.image}
+        alt={`${bike.brand} ${bike.model}`}
+        loading="lazy"
+        onError={() => setFailed(true)}
+        className={`h-full w-full rounded-2xl border border-[#1b261e] bg-white object-contain ${failed ? "hidden" : ""}`}
+      />
+      {failed && (
+        <div className="flex h-full w-full items-center justify-center rounded-2xl border border-[#1b261e] bg-[#0d130f] text-[#4ade80]">
+          <Bike size={26} />
+        </div>
+      )}
+    </div>
+  );
 }
 
 function BookingEmail({
@@ -422,12 +448,7 @@ export default function MyBikeDemo() {
                               data-testid={`bike-${bike.id}`}
                               className="rounded-3xl border border-[#223128] bg-[#10160f] px-4 py-4"
                             >
-                              <div className="flex h-20 flex-col items-center justify-center gap-1 rounded-2xl border border-[#1b261e] bg-[#0d130f]">
-                                <Bike size={26} className="text-[#4ade80]" />
-                                <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#7d8f84]">
-                                  {bike.brand} · {bike.type}
-                                </span>
-                              </div>
+                              <BikePhoto bike={bike} />
                               <p className="mt-3 text-sm font-semibold text-[#e9f4ec]">
                                 {bike.brand} {bike.model}
                               </p>
@@ -512,7 +533,10 @@ export default function MyBikeDemo() {
                                 <p className="text-sm font-semibold text-[#e9f4ec]">
                                   {bike.brand} {bike.model}
                                 </p>
-                                <p className="mt-1 text-xs text-[#9db3a5]">
+                                <div className="mt-3">
+                                  <BikePhoto bike={bike} className="h-20" />
+                                </div>
+                                <p className="mt-2 text-xs text-[#9db3a5]">
                                   {bike.salePrice ? (
                                     <>
                                       <span className="font-semibold text-[#4ade80]">
@@ -689,7 +713,7 @@ export default function MyBikeDemo() {
               </li>
               <li className="flex items-start gap-3 text-sm leading-6 text-[#9db3a5]">
                 <CheckCircle2 size={16} className="mt-0.5 flex-shrink-0 text-[#4ade80]" />
-                Add any bike from the catalog — five brands your shop carries.
+                Add any bike from the catalog — real bikes and prices from the shop.
               </li>
               <li className="flex items-start gap-3 text-sm leading-6 text-[#9db3a5]">
                 <CheckCircle2 size={16} className="mt-0.5 flex-shrink-0 text-[#4ade80]" />
