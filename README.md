@@ -31,9 +31,9 @@ Progress is intentionally heuristic. The goal is to show truthful momentum, not 
 
 ## Current Direction
 
-- the site stays hiring-first, but the current main build is now poker
-- poker appears as technical proof, not as a public strategy dump
-- the poker card links to `.poker`, not to a public source repo
+- the site stays hiring-first, but the current main build is now the OnePercentBetter AI evaluation project
+- the evaluation project appears as technical proof, not as a public strategy dump
+- the featured card links to `/closing-line`, not to a public source repo
 - smaller products like Focus and Today still appear, but as secondary builds
 - archive work should support credibility without confusing the active brand
 - `1% Better - OS` belongs on the site because it is now part of the real build workflow

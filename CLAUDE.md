@@ -9,7 +9,7 @@ Public brand hub and shipping board for the 1% Better portfolio.
 
 Rule: if a project is not listed in `frontend/app/data/projects.ts`, it is not an active public brand asset.
 Rule: if `frontend/app/data/projects.ts` conflicts with `../../career-growth-os/data/projects.json` or `../../career-growth-os/data/public_profile.json`, treat the curated career files as canonical and update the landing data intentionally.
-Rule: if poker copy is being updated, keep it high-level and technical. Do not expose private strategy, roadmap, or differentiating logic.
+Rule: poker is not part of the public site. The OnePercentBetter project is presented as an AI/data evaluation project (prediction-market research — The Closing Line); do not add poker copy, links, or terminology to any public surface.
 Rule: landing display status should map from OS status, not invent a parallel workflow state:
 `sprint_active -> building`, `proof_of_work -> live`, `idea -> idea`.
 
@@ -21,14 +21,14 @@ Chris S. Yoon · Senior Data Engineer & AI Builder · Toronto, ON
 - Public story: data engineer + AI builder who ships fast
 - Emphasize proof of execution, not grand claims
 - The landing page is a live portfolio, not a static resume
-- Keep the dev surface centered on hiring and trust, while making the current poker build legible as the main focus
+- Keep the dev surface centered on hiring and trust, with the current AI evaluation build legible as the main focus
 
 ## Projects Canon
 Current public projects live in `frontend/app/data/projects.ts`.
 
 At the moment the site should represent:
 - Current Main Build:
-  - `Private AI Poker Backend` (private build, links to `.poker`)
+  - `OnePercentBetter · AI Evaluation` (private build; public proof: The Closing Line)
 - Secondary Builds:
   - `1% Better Today` (opb-dev-today)
   - `1% Better - Focus` (opb-dev-focus)
@@ -40,11 +40,11 @@ At the moment the site should represent:
 
 Public hierarchy matters:
 
-- `Private AI Poker Backend` is the current main build.
+- `OnePercentBetter · AI Evaluation` is the current main build.
 - `1% Better Today` and `1% Better - Focus` are supporting builds.
 - `1% Better - This Website` is the hiring and trust layer.
 - `1% Better - OS` is internal leverage and should not overpower the main public story.
-- Poker should be visible as serious backend proof, but private details stay private.
+- The evaluation build should be visible as serious backend proof, but private details stay private.
 
 ## Project Card Rules
 - Public repo-backed cards should map to one repo via `repoName`
@@ -56,8 +56,8 @@ Public hierarchy matters:
   - project `status`
   - project `repoType`
   - recent 14-day commit activity
-- The main poker card should read like a serious current build, not like a public repo launch
-- The main poker card should link to `.poker`, not to GitHub
+- The main evaluation card should read like a serious current build, not like a public repo launch
+- The main evaluation card should link to `/closing-line`, not to GitHub
 - Keep `mvpEta` human-authored, because timeline is still editorial judgment
 
 ## Editing Rules

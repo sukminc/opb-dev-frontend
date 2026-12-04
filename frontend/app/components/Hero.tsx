@@ -1,21 +1,10 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, KeyRound, Mail, MapPin, ShieldCheck } from "lucide-react";
+import { BikeShopVisual } from "./Solutions";
 
-const signals = [
-  {
-    label: "Experience",
-    value: "10+ years",
-    detail: "QA, SDET / test automation, and data quality — Expedia, QA Consultants, theScore.",
-  },
-  {
-    label: "Most recently",
-    value: "Data QA Architect",
-    detail: "theScore (2023–2025) — Airflow QA regression framework promoted to production; SOX-facing reconciliation.",
-  },
-  {
-    label: "Based in",
-    value: "Toronto, Canada",
-    detail: "Open to Toronto/GTA and Canada-remote roles. Korean (native) · English (fluent).",
-  },
+const trustChips = [
+  { icon: ShieldCheck, text: "10+ years in QA & data" },
+  { icon: MapPin, text: "Toronto-based" },
+  { icon: KeyRound, text: "You own your system" },
 ];
 
 export default function Hero() {
@@ -28,73 +17,57 @@ export default function Hero() {
         <div className="inline-flex items-center gap-2 rounded-full border border-[#23402e] bg-[linear-gradient(180deg,#12241a_0%,#0c1710_100%)] px-4 py-2 shadow-[inset_0_1px_0_rgba(74,222,128,0.12)]">
           <span className="h-2 w-2 rounded-full bg-[#4ade80]" />
           <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#d9ecdf]">
-            Senior SDET · Data Quality · Toronto, Canada
+            Small Business Solutions · Toronto, Canada
           </span>
         </div>
 
-        <h1 className="mt-8 text-[3.2rem] font-semibold leading-[0.92] tracking-[-0.07em] text-[#e9f4ec] sm:text-[5rem] lg:text-[6.8rem]">
-          Chris Yoon.<br className="hidden sm:block" /> Senior SDET.<br className="hidden sm:block" /> <span className="text-[#4ade80]">Data Quality.</span>
+        <h1 className="mt-8 max-w-3xl text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.04em] text-[#e9f4ec] sm:text-[4rem]">
+          My Bikes — the app for{" "}
+          <span className="text-[#4ade80]">your local bike shop.</span>
         </h1>
 
-        <p className="mt-7 max-w-2xl text-[1.05rem] leading-8 text-[#9db3a5] sm:text-[1.15rem]">
-          10+ years across QA, test automation, and data quality — most recently
-          Data QA Architect at theScore, where I designed the QA regression
-          framework (Airflow, Python, SQL) that guarded millions of daily
-          betting transactions across BigQuery and Redshift. I design and
-          operate the automation frameworks and quality controls that let teams
-          ship data they can trust.
+        <p className="mt-6 max-w-2xl text-[1.05rem] leading-8 text-[#9db3a5] sm:text-[1.15rem]">
+          Customers add their bikes, get sale and service alerts, and book
+          service in one tap. Built by a QA engineer who works in a bike shop.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a
-            href="#experience"
+            href="/demo/my-bike"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-[#4ade80] bg-[#4ade80] px-5 py-3 text-sm font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
           >
-            See experience
+            See the live demo
             <ArrowRight size={16} />
           </a>
           <a
-            href="https://linkedin.com/in/sukminyoon"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#contact"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-[#2b4234] bg-[#0e1a12] px-5 py-3 text-sm font-medium text-[#d9ecdf] transition-colors hover:border-[#4ade80]"
           >
-            LinkedIn
-            <ArrowUpRight size={16} />
+            <Mail size={15} />
+            Tell me about your shop
           </a>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-[1.2rem] border border-[#223128] bg-[#0d130f] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-          <div className="flex items-center gap-2 border-b border-[#1b261e] px-4 py-2.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-            <span className="ml-3 font-mono text-[11px] text-[#7d8f84]">qa_regression — daily run</span>
-          </div>
-          <div className="px-5 py-4 font-mono text-[12.5px] leading-7 text-[#c9dccd]">
-            <p><span className="text-[#4ade80]">$</span> airflow dags trigger qa_regression</p>
-            <p><span className="text-[#4ade80]">✓</span> 15+ ETL workflows validated</p>
-            <p><span className="text-[#4ade80]">✓</span> reconciliation: source ↔ target matched</p>
-            <p><span className="text-[#4ade80]">✓</span> dq gates: all green — no corrupt data shipped</p>
-          </div>
-        </div>
-
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
-          {signals.map((signal) => (
-            <div
-              key={signal.label}
-              className="rounded-[1.5rem] border border-[#223128] bg-[linear-gradient(180deg,rgba(18,26,20,0.96),rgba(11,17,13,0.94))] p-5"
+        <div className="mt-8 flex flex-wrap gap-2">
+          {trustChips.map((chip) => (
+            <span
+              key={chip.text}
+              className="inline-flex items-center gap-2 rounded-full border border-[#23402e] bg-[#12241a] px-3 py-1.5 text-xs font-medium text-[#d9ecdf]"
             >
-              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#4ade80]">
-                {signal.label}
-              </p>
-              <p className="mt-3 text-[1.05rem] font-semibold tracking-[-0.04em] text-[#e9f4ec]">
-                {signal.value}
-              </p>
-              <p className="mt-2 text-xs leading-5 text-[#9db3a5]">{signal.detail}</p>
-            </div>
+              <chip.icon size={13} className="text-[#4ade80]" />
+              {chip.text}
+            </span>
           ))}
         </div>
+
+        <div className="mt-8 max-w-xl">
+          <BikeShopVisual />
+        </div>
+
+        <p className="mt-6 text-sm leading-7 text-[#9db3a5]">
+          Built by Chris Yoon — Senior SDET, 10+ years in test automation and
+          data quality. The QA work is below.
+        </p>
       </div>
     </section>
   );

@@ -114,15 +114,25 @@ function FeaturedProjectCard({ project }: { project: Project }) {
 
       <div className="mt-8 flex flex-wrap items-center gap-4">
         {project.url && (
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-[#4ade80] bg-[#4ade80] px-5 py-2.5 text-sm font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
-          >
-            onepercentbetter.poker
-            <ExternalLink size={13} />
-          </a>
+          project.url.startsWith("/") ? (
+            <Link
+              href={project.url}
+              className="inline-flex items-center gap-2 rounded-full border border-[#4ade80] bg-[#4ade80] px-5 py-2.5 text-sm font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
+            >
+              {project.urlLabel ?? "Explore project"}
+              <ExternalLink size={13} />
+            </Link>
+          ) : (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#4ade80] bg-[#4ade80] px-5 py-2.5 text-sm font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
+            >
+              {project.urlLabel ?? project.url}
+              <ExternalLink size={13} />
+            </a>
+          )
         )}
         <div className="flex flex-wrap gap-2">
           {project.tags.map((tag) => (
@@ -214,7 +224,7 @@ export default function Projects() {
           Work
         </p>
 
-        {/* Featured — poker card, full width */}
+        {/* Featured card, full width */}
         <div className="mt-6">
           {featuredProjects.map((project) => (
             <FeaturedProjectCard key={project.slug} project={project} />

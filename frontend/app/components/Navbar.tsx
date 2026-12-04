@@ -34,28 +34,40 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <div className="flex items-center gap-3 sm:gap-6">
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-1 overflow-x-auto sm:gap-6">
           <div className="hidden md:flex items-center gap-2 rounded-full border border-[#23402e] bg-[linear-gradient(180deg,#12241a_0%,#0c1710_100%)] px-3 py-1.5 shadow-[inset_0_1px_0_rgba(74,222,128,0.12)]">
             <span className="h-2 w-2 rounded-full bg-[#4ade80]" />
             <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#d9ecdf]">
-              Senior SDET · Data Quality
+              Small Business Solutions · Toronto
             </span>
           </div>
           <a
+            href="#solutions"
+            className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full px-1.5 text-xs text-[#9db3a5] sm:px-2 sm:text-sm transition-colors hover:text-[#4ade80]"
+          >
+            Solutions
+          </a>
+          <a
+            href="/demo/my-bike"
+            className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full px-1.5 text-xs text-[#9db3a5] sm:px-2 sm:text-sm transition-colors hover:text-[#4ade80]"
+          >
+            Demo
+          </a>
+          <a
             href="#experience"
-            className="inline-flex min-h-10 items-center rounded-full px-2 text-sm text-[#9db3a5] transition-colors hover:text-[#4ade80]"
+            className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full px-1.5 text-xs text-[#9db3a5] sm:px-2 sm:text-sm transition-colors hover:text-[#4ade80]"
           >
             Experience
           </a>
           <a
             href="#projects"
-            className="inline-flex min-h-10 items-center rounded-full px-2 text-sm text-[#9db3a5] transition-colors hover:text-[#4ade80]"
+            className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full px-1.5 text-xs text-[#9db3a5] sm:px-2 sm:text-sm transition-colors hover:text-[#4ade80]"
           >
             Projects
           </a>
           <Link
             href="/about"
-            className="inline-flex min-h-10 items-center rounded-full px-2 text-sm text-[#9db3a5] transition-colors hover:text-[#4ade80]"
+            className="inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full px-1.5 text-xs text-[#9db3a5] sm:px-2 sm:text-sm transition-colors hover:text-[#4ade80]"
           >
             About
           </Link>

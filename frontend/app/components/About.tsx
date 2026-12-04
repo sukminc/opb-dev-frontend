@@ -1,4 +1,5 @@
-import { ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 const timeline = [
   {
@@ -6,7 +7,7 @@ const timeline = [
     role: "Independent Projects",
     company: "Personal projects",
     detail:
-      "Building OPB Poker — a poker analytics platform with a three-layer PostgreSQL data pipeline (raw → normalized → derived), built TDD-first with Pytest regression suites and Playwright E2E — alongside a backend-first LLM project studying prompts, tool calls, and evaluation. Personal projects, kept clearly separate from my employment history.",
+      "Building OnePercentBetter — an AI/data evaluation project with a three-layer PostgreSQL data pipeline (raw → normalized → derived), built TDD-first with Pytest regression suites and Playwright E2E — including The Closing Line, which grades prediction-market closing prices (Polymarket vs Kalshi) with Brier score and log loss — alongside a backend-first LLM project studying prompts, tool calls, and evaluation. Personal projects, kept clearly separate from my employment history.",
     active: true,
   },
   {
@@ -106,15 +107,13 @@ export default function About() {
 
                 {item.active && (
                   <div className="mt-5">
-                    <a
-                      href="https://onepercentbetter.poker"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href="/closing-line"
                       className="inline-flex items-center gap-2 rounded-full border border-[#4ade80] bg-[#4ade80] px-4 py-2 text-xs font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
                     >
-                      onepercentbetter.poker
-                      <ExternalLink size={11} />
-                    </a>
+                      See The Closing Line
+                      <ArrowRight size={11} />
+                    </Link>
                   </div>
                 )}
               </div>
