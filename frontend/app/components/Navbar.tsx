@@ -53,6 +53,12 @@ export default function Navbar() {
           >
             Projects
           </a>
+          <a
+            href="#solutions"
+            className="inline-flex min-h-10 items-center rounded-full px-2 text-sm text-[#9db3a5] transition-colors hover:text-[#4ade80]"
+          >
+            Solutions
+          </a>
           <Link
             href="/about"
             className="inline-flex min-h-10 items-center rounded-full px-2 text-sm text-[#9db3a5] transition-colors hover:text-[#4ade80]"

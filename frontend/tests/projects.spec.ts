@@ -4,7 +4,7 @@ test.describe("Projects", () => {
   test("project section renders current products", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.locator("#projects")).toContainText("OPB Poker");
+    await expect(page.locator("#projects")).toContainText("OnePercentBetter · AI Evaluation");
     await expect(page.locator("#projects")).toContainText("Personal project");
     await expect(page.locator("#projects")).toContainText("Active build");
     await expect(page.locator("#projects")).toContainText("Blue Jays Moneyball ETL");

@@ -19,8 +19,9 @@ export interface Project {
   visibility?: "public" | "private" | "internal";
   readinessSignals?: string[];
   repoName?: string;   // GitHub repo name under sukminc/ (omit if no repo)
-  technicalProof?: string[];   // bullet points for featured card (poker)
+  technicalProof?: string[];   // bullet points for featured card
   productWhy?: string;         // "why I built this" shown on featured card
+  urlLabel?: string;           // label for the featured-card link button
 }
 
 export const projects: Project[] = [
@@ -38,23 +39,24 @@ export const projects: Project[] = [
     visibility: "public",
   },
   {
-    slug: "private-ai-poker-backend",
-    title: "OPB Poker",
-    tagline: "Personal project: a poker performance backend with a three-layer data pipeline (raw → normalized → derived) over an entity-centric PostgreSQL schema. TDD-first build with deterministic output contracts, Pytest regression suites, and operator QA gates.",
+    slug: "opb-ai-evaluation",
+    title: "OnePercentBetter · AI Evaluation",
+    tagline: "Personal project: an AI/data evaluation project with a three-layer data pipeline (raw → normalized → derived) over an entity-centric PostgreSQL schema. TDD-first build with deterministic output contracts, Pytest regression suites, and operator QA gates.",
     description:
-      "Solvers and coaching tell you the right play — but they don't know your patterns. I wanted a system that remembers how I play, identifies what I keep getting wrong, and helps me fix one thing per session. So I built it. It is also where I practice the same data-quality discipline I bring to work: provenance, reconciliation, and testable contracts.",
+      "Most evaluation tools grade a model once and move on. I wanted a system that scores probabilistic predictions against verified outcomes, season after season, and keeps the raw evidence so any score can be re-derived. The Closing Line is the public proof: Polymarket vs Kalshi closing prices, graded with Brier score and log loss. It is also where I practice the same data-quality discipline I bring to work: provenance, reconciliation, and testable contracts.",
     status: "building",
     repoType: "platform",
     category: "featured",
     stage: "workflow-build",
     tags: ["Python", "PostgreSQL", "psycopg2", "Pytest", "Playwright", "Supabase", "Next.js", "TypeScript"],
     featured: true,
-    url: "https://onepercentbetter.poker",
+    url: "/closing-line",
+    urlLabel: "See The Closing Line",
     visibility: "private",
     mvpEta: "Private build · technical proof only",
     technicalProof: [
-      "Ingestion pipeline treats each upload as a session packet: parsed, deduplicated, and reconciled into canonical truth before any derived layer runs — provenance preserved end-to-end.",
-      "Entity-centric PostgreSQL schema: player, session, tournament, hand, pattern, and intervention as first-class entities. Raw, normalized, and derived layers kept separate and independently queryable.",
+      "Ingestion pipeline treats each market snapshot as an immutable packet: parsed, deduplicated, and reconciled into canonical truth before any derived layer runs — provenance preserved end-to-end.",
+      "Entity-centric PostgreSQL schema: market, snapshot, prediction, outcome, and score as first-class entities. Raw, normalized, and derived layers kept separate and independently queryable.",
       "TDD-first across the full stack: output contracts defined before implementation, Pytest regression suite from ingestion through runtime serving, Playwright E2E on the consumer surface.",
     ],
     productWhy:
