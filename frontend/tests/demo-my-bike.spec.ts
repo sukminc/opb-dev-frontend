@@ -26,6 +26,16 @@ test.describe("My Bikes demo", () => {
       "src",
       /sefiles\.net/
     );
+    // Buy link goes to the real product page on the shop's website —
+    // a plain link, no Lightspeed integration.
+    await expect(
+      page
+        .getByTestId("bike-domane")
+        .getByRole("link", { name: "Buy on the shop website" })
+    ).toHaveAttribute(
+      "href",
+      "https://shop.gearsbikeshop.com/product/trek-domane-al-2-gen-4-1258665-1.htm"
+    );
 
     await page
       .getByTestId("bike-aethos")

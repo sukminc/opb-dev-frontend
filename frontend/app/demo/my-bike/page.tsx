@@ -9,6 +9,7 @@ import {
   Bike,
   CalendarCheck,
   CheckCircle2,
+  ExternalLink,
   Heart,
   LogIn,
   Mail,
@@ -38,6 +39,10 @@ type CatalogBike = {
   serial: string;
   purchased: string;
   image: string;
+  // Real product page on the shop's public webstore — a plain link, no
+  // Lightspeed integration. The shop already has the website; the app
+  // just sends the buyer there.
+  shopUrl: string;
 };
 
 const brands = ["All", "Trek", "Specialized", "Giant", "Cannondale"];
@@ -46,11 +51,11 @@ const brands = ["All", "Trek", "Specialized", "Giant", "Cannondale"];
 // (shop.gearsbikeshop.com, verified Dec 4, 2026). Photos are the shop's own
 // catalog images, hotlinked from its public image CDN.
 const catalog: CatalogBike[] = [
-  { id: "domane", brand: "Trek", model: "Domane AL 2 Gen 4", type: "Road", price: 1499.99, salePrice: null, note: "Endurance road", specs: "100 Series Alpha Aluminum · Shimano Claris 8-speed · carbon fork", serial: "SN-2025-0417", purchased: "Aug 2025", image: "https://www.sefiles.net/images/library/large/trek-domane-al-2-gen-4-iv-1258665-2.png" },
-  { id: "allez", brand: "Specialized", model: "Allez", type: "Road", price: 1600, salePrice: 1449.99, note: "Entry road", specs: "E5 alloy · full carbon fork · disc brakes", serial: "SN-2025-0523", purchased: "Mar 2025", image: "https://www.sefiles.net/images/library/large/specialized-allez-e5-930808-1.png" },
-  { id: "aethos", brand: "Specialized", model: "S-Works Aethos 2", type: "Road", price: 18500, salePrice: 15999.99, note: "Dream bike — on sale now", specs: "FACT 12r carbon · Shimano Dura-Ace Di2 · Roval Alpinist CLX III", serial: "SN-2025-0611", purchased: "—", image: "https://www.sefiles.net/images/library/large/specialized-aethos-sw-di2-1246379-1.png" },
-  { id: "contend", brand: "Giant", model: "Contend AR 2", type: "Road", price: 1574.99, salePrice: null, note: "All-rounder road", specs: "ALUXX-grade aluminum · Shimano CUES 2×10 · Giant D-Fuse", serial: "SN-2025-0730", purchased: "Jun 2025", image: "https://www.sefiles.net/images/library/large/giant-contend-ar-2-can-1245537-1.png" },
-  { id: "synapse", brand: "Cannondale", model: "Synapse 1", type: "Road", price: 2799, salePrice: null, note: "Endurance road", specs: "SmartForm C2 alloy · Shimano 105 12-speed · DT Swiss R470", serial: "SN-2025-0802", purchased: "May 2025", image: "https://www.sefiles.net/images/library/large/cannondale-synapse-1-744954-11.png" },
+  { id: "domane", brand: "Trek", model: "Domane AL 2 Gen 4", type: "Road", price: 1499.99, salePrice: null, note: "Endurance road", specs: "100 Series Alpha Aluminum · Shimano Claris 8-speed · carbon fork", serial: "SN-2025-0417", purchased: "Aug 2025", image: "https://www.sefiles.net/images/library/large/trek-domane-al-2-gen-4-iv-1258665-2.png", shopUrl: "https://shop.gearsbikeshop.com/product/trek-domane-al-2-gen-4-1258665-1.htm" },
+  { id: "allez", brand: "Specialized", model: "Allez", type: "Road", price: 1600, salePrice: 1449.99, note: "Entry road", specs: "E5 alloy · full carbon fork · disc brakes", serial: "SN-2025-0523", purchased: "Mar 2025", image: "https://www.sefiles.net/images/library/large/specialized-allez-e5-930808-1.png", shopUrl: "https://shop.gearsbikeshop.com/product/specialized-allez-930808-1.htm" },
+  { id: "aethos", brand: "Specialized", model: "S-Works Aethos 2", type: "Road", price: 18500, salePrice: 15999.99, note: "Dream bike — on sale now", specs: "FACT 12r carbon · Shimano Dura-Ace Di2 · Roval Alpinist CLX III", serial: "SN-2025-0611", purchased: "—", image: "https://www.sefiles.net/images/library/large/specialized-aethos-sw-di2-1246379-1.png", shopUrl: "https://shop.gearsbikeshop.com/product/specialized-s-works-aethos-2-1246379-1.htm" },
+  { id: "contend", brand: "Giant", model: "Contend AR 2", type: "Road", price: 1574.99, salePrice: null, note: "All-rounder road", specs: "ALUXX-grade aluminum · Shimano CUES 2×10 · Giant D-Fuse", serial: "SN-2025-0730", purchased: "Jun 2025", image: "https://www.sefiles.net/images/library/large/giant-contend-ar-2-can-1245537-1.png", shopUrl: "https://shop.gearsbikeshop.com/product/giant-contend-ar-2-1245537-1.htm" },
+  { id: "synapse", brand: "Cannondale", model: "Synapse 1", type: "Road", price: 2799, salePrice: null, note: "Endurance road", specs: "SmartForm C2 alloy · Shimano 105 12-speed · DT Swiss R470", serial: "SN-2025-0802", purchased: "May 2025", image: "https://www.sefiles.net/images/library/large/cannondale-synapse-1-744954-11.png", shopUrl: "https://shop.gearsbikeshop.com/product/cannondale-synapse-1-744954-1.htm" },
 ];
 
 const services = [
@@ -497,6 +502,15 @@ export default function MyBikeDemo() {
                                   </button>
                                 </div>
                               )}
+                              <a
+                                href={bike.shopUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#9db3a5] underline-offset-2 transition-colors hover:text-[#4ade80] hover:underline"
+                              >
+                                Buy on the shop website
+                                <ExternalLink size={12} />
+                              </a>
                             </article>
                           );
                         })}
@@ -574,6 +588,15 @@ export default function MyBikeDemo() {
                                     Book service
                                   </button>
                                 )}
+                                <a
+                                  href={bike.shopUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#9db3a5] underline-offset-2 transition-colors hover:text-[#4ade80] hover:underline"
+                                >
+                                  Buy on the shop website
+                                  <ExternalLink size={12} />
+                                </a>
                                 <button
                                   type="button"
                                   onClick={() => removeBike(mine.id)}
