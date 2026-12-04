@@ -22,8 +22,8 @@ const scenarios: {
     demoHref: "/demo/my-bike",
     points: [
       { icon: CalendarCheck, text: "My Bikes — customers add their bikes from the catalog." },
-      { icon: BellRing, text: "Sale + service alerts — the shop stays in touch without phone calls." },
-      { icon: ArrowLeftRight, text: "Book service in one tap — the shop gets the bike's full specs by email." },
+      { icon: BellRing, text: "Service reminders — the shop stays in touch without phone calls." },
+      { icon: ArrowLeftRight, text: "Request service in one tap — the shop confirms your drop-off time." },
       { icon: Tags, text: "Clean vendor catalog — one naming rule for every size." },
     ],
   },
@@ -41,14 +41,14 @@ export function BikeShopVisual() {
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-2 text-xs font-semibold text-[#e9f4ec]">
           <CalendarCheck size={15} className="text-[#4ade80]" />
-          Service booking
+          Service request
         </span>
         <span className="rounded-full bg-[#4ade80]/15 px-2.5 py-1 text-[10px] font-semibold text-[#4ade80]">
-          Confirmed
+          Awaiting confirmation
         </span>
       </div>
       <p className="mt-3 text-sm text-[#9db3a5]">
-        Sat · 10:00 — Full Tune-Up
+        Preferred: Sat · 10:00 — Full Tune-Up
       </p>
       <p className="mt-1 flex items-center gap-1.5 text-xs text-[#7d8f84]">
         <BellRing size={12} className="text-[#4ade80]" />
@@ -71,8 +71,9 @@ export default function Solutions() {
         </h2>
 
         <p className="mt-4 max-w-2xl text-sm leading-7 text-[#9db3a5]">
-          One app, built for a bike shop first. Customers add their bikes,
-          get alerts, and book service in one tap. The scenario below is a
+          One app, built for a bike shop first. Customers keep their bike&apos;s
+          details in one place and request service in one tap — the shop
+          confirms the drop-off time. The scenario below is a
           plan, not client work.
         </p>
 

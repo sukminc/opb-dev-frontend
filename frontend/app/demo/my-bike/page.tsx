@@ -14,19 +14,17 @@ import {
   LogIn,
   Mail,
   Store,
-  Tag,
   Wrench,
 } from "lucide-react";
 
 // Interactive demo — a clickable prototype of the "My Bikes" app for a
-// local bike shop. Simple by design: log in, add any bike from the catalog,
-// get sale and service notifications, and book a service in one tap — the
-// shop gets the bike's full specs by email. No shop branding: this demo is
+// local bike shop. Simple by design: your bike's details live in the app
+// as a digital service card, you send a service REQUEST (not a booking),
+// and the shop confirms your drop-off time. No shop branding: this demo is
 // for any bike shop, not one shop. Sample data only: no real account, no
 // real emails, nothing is saved, no backend. Details (warranty terms,
-// Lightspeed) come later.
-type BikeStatus = "owned" | "watching";
-
+// Lightspeed) come later. Sale alerts / dream garage are Phase 2 — the
+// lead here is the service loop.
 type CatalogBike = {
   id: string;
   brand: string;
@@ -67,8 +65,7 @@ const services = [
 const dates = ["Sat, Dec 5", "Tue, Dec 8", "Sat, Dec 12"];
 const times = ["10:00", "13:00", "15:00"];
 
-type MyBike = { id: string; status: BikeStatus };
-type Booking = { bikeId: string; service: string; price: string; date: string; time: string };
+type ServiceRequest = { bikeId: string; service: string; price: string; date: string; time: string };
 
 function price(n: number) {
   return `$${n.toLocaleString("en-CA")}`;
@@ -97,14 +94,16 @@ function BikePhoto({ bike, className }: { bike: CatalogBike; className?: string 
   );
 }
 
-function BookingEmail({
+// A service REQUEST, not a booking: the customer states a preferred
+// day/time and the shop replies to confirm the drop-off time.
+function RequestEmail({
   bike,
-  booking,
+  request,
   name,
   email,
 }: {
   bike: CatalogBike;
-  booking: Booking;
+  request: ServiceRequest;
   name: string;
   email: string;
 }) {
@@ -112,7 +111,7 @@ function BookingEmail({
     <div className="rounded-2xl border border-[#223128] bg-[#0d130f] px-4 py-3 text-left">
       <p className="text-xs text-[#9db3a5]">To: service@yourbikeshop.com</p>
       <p className="mt-1 text-xs text-[#9db3a5]">
-        Subject: New service booking — {name} — {bike.brand} {bike.model}
+        Subject: New service request — {name} — {bike.brand} {bike.model}
       </p>
       <div className="mt-3 space-y-1 border-t border-[#1b261e] pt-3 text-xs leading-5 text-[#d9ecdf]">
         <p>Customer: {name} ({email})</p>
@@ -120,11 +119,12 @@ function BookingEmail({
         <p>Serial: {bike.serial}</p>
         <p>Specs: {bike.specs}</p>
         <p>Purchased: {bike.purchased}</p>
-        <p>Service: {booking.service} ({booking.price})</p>
-        <p>When: {booking.date} at {booking.time}</p>
+        <p>Service: {request.service} ({request.price})</p>
+        <p>Preferred: {request.date} at {request.time}</p>
+        <p>Please reply to confirm the drop-off time.</p>
       </div>
       <p className="mt-3 text-[11px] text-[#7d8f84]">
-        Sent from the My Bikes app — no long email to write.
+        Sent from the My Bikes app — the shop confirms the time, so no long email to write.
       </p>
     </div>
   );
@@ -135,57 +135,43 @@ export default function MyBikeDemo() {
   const [email, setEmail] = useState("alex@example.com");
   const [loggedIn, setLoggedIn] = useState(false);
   const [brandFilter, setBrandFilter] = useState("All");
-  const [myBikes, setMyBikes] = useState<MyBike[]>([]);
+  const [myBikes, setMyBikes] = useState<string[]>([]);
   const [tab, setTab] = useState<"catalog" | "bikes" | "alerts" | "shop">("catalog");
-  const [bookingFor, setBookingFor] = useState<string | null>(null);
-  const [bookings, setBookings] = useState<Booking[]>([]);
-  const [justBooked, setJustBooked] = useState<Booking | null>(null);
+  const [requestFor, setRequestFor] = useState<string | null>(null);
+  const [requests, setRequests] = useState<ServiceRequest[]>([]);
+  const [justRequested, setJustRequested] = useState<ServiceRequest | null>(null);
   const [service, setService] = useState(services[0]);
   const [date, setDate] = useState(dates[0]);
   const [time, setTime] = useState(times[0]);
 
-  const addBike = (id: string, status: BikeStatus) => {
-    setMyBikes((prev) =>
-      prev.some((b) => b.id === id) ? prev : [...prev, { id, status }],
-    );
+  const addBike = (id: string) => {
+    setMyBikes((prev) => (prev.includes(id) ? prev : [...prev, id]));
   };
 
   const removeBike = (id: string) => {
-    setMyBikes((prev) => prev.filter((b) => b.id !== id));
+    setMyBikes((prev) => prev.filter((b) => b !== id));
   };
 
   const bikeById = (id: string) => catalog.find((b) => b.id === id)!;
-  const statusOf = (id: string) => myBikes.find((b) => b.id === id)?.status;
+  const hasBike = (id: string) => myBikes.includes(id);
 
   const visibleCatalog =
     brandFilter === "All" ? catalog : catalog.filter((b) => b.brand === brandFilter);
 
-  // Notifications are derived from what the user added — this is the
-  // "sale or service notification" the app is for.
-  const alerts: { icon: "tag" | "wrench" | "mail"; text: string }[] = [];
+  // Notifications are derived from what the user added — a welcome plus a
+  // service reminder for each bike they own.
+  const alerts: { icon: "wrench" | "mail"; text: string }[] = [];
   if (loggedIn) {
     alerts.push({
       icon: "mail",
       text: "Welcome to My Bikes — add any bike from the catalog and we'll keep you posted.",
     });
-    for (const mine of myBikes) {
-      const bike = bikeById(mine.id);
-      if (mine.status === "watching" && bike.salePrice) {
-        alerts.push({
-          icon: "tag",
-          text: `On sale now: ${bike.brand} ${bike.model} — ${price(bike.salePrice)} (was ${price(bike.price)}).`,
-        });
-      } else if (mine.status === "watching") {
-        alerts.push({
-          icon: "tag",
-          text: `Sale alert on: we'll email you when the ${bike.brand} ${bike.model} goes on sale.`,
-        });
-      } else {
-        alerts.push({
-          icon: "wrench",
-          text: `Service reminder: your ${bike.brand} ${bike.model} is due for its 6-month check — we'll remind you in spring.`,
-        });
-      }
+    for (const id of myBikes) {
+      const bike = bikeById(id);
+      alerts.push({
+        icon: "wrench",
+        text: `Service reminder: your ${bike.brand} ${bike.model} is due for its 6-month check — we'll remind you in spring.`,
+      });
     }
   }
 
@@ -220,9 +206,9 @@ export default function MyBikeDemo() {
             <span className="text-[#4ade80]">The app for your local bike shop.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-[1.05rem] leading-8 text-[#9db3a5]">
-            Log in, add any bike from the catalog, and get sale and service
-            alerts. Book a service in one tap — the shop gets your bike&apos;s
-            full specs by email.
+            Your bike&apos;s details, service requests, and reminders in one
+            place. Request a service in one tap — the shop confirms your
+            drop-off time.
           </p>
 
           {/* Phone frame */}
@@ -275,27 +261,30 @@ export default function MyBikeDemo() {
                   Demo login — no real account, nothing is saved.
                 </p>
               </div>
-            ) : justBooked ? (
+            ) : justRequested ? (
               <div className="max-h-[540px] flex-1 overflow-y-auto px-5 py-5 text-center">
                 <CheckCircle2 size={36} className="mx-auto text-[#4ade80]" />
                 <p className="mt-4 text-lg font-semibold tracking-[-0.03em] text-[#e9f4ec]">
-                  You&apos;re booked!
+                  Request sent!
                 </p>
                 <p className="mt-2 text-sm leading-6 text-[#9db3a5]">
-                  {justBooked.service} · {justBooked.price}
+                  {justRequested.service} · {justRequested.price}
                   <br />
-                  {justBooked.date} at {justBooked.time} ·{" "}
-                  {bikeById(justBooked.bikeId).brand}{" "}
-                  {bikeById(justBooked.bikeId).model}
+                  Preferred: {justRequested.date} at {justRequested.time} ·{" "}
+                  {bikeById(justRequested.bikeId).brand}{" "}
+                  {bikeById(justRequested.bikeId).model}
+                </p>
+                <p className="mt-2 text-sm leading-6 text-[#9db3a5]">
+                  The shop will confirm your drop-off time.
                 </p>
                 <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-[#9db3a5]">
                   <Mail size={13} className="text-[#4ade80]" />
-                  Email sent to the shop
+                  Request sent to the shop
                 </p>
                 <div className="mt-4">
-                  <BookingEmail
-                    bike={bikeById(justBooked.bikeId)}
-                    booking={justBooked}
+                  <RequestEmail
+                    bike={bikeById(justRequested.bikeId)}
+                    request={justRequested}
                     name={name}
                     email={email}
                   />
@@ -303,7 +292,7 @@ export default function MyBikeDemo() {
                 <button
                   type="button"
                   onClick={() => {
-                    setJustBooked(null);
+                    setJustRequested(null);
                     setTab("shop");
                   }}
                   className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#4ade80] bg-[#4ade80] px-5 py-3 text-sm font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
@@ -314,7 +303,7 @@ export default function MyBikeDemo() {
                 <button
                   type="button"
                   onClick={() => {
-                    setJustBooked(null);
+                    setJustRequested(null);
                     setTab("bikes");
                   }}
                   className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#2b4234] bg-[#0e1a12] px-5 py-3 text-sm font-medium text-[#d9ecdf] transition-colors hover:border-[#4ade80]"
@@ -322,26 +311,26 @@ export default function MyBikeDemo() {
                   Back to My Bikes
                 </button>
               </div>
-            ) : bookingFor ? (
+            ) : requestFor ? (
               <div className="max-h-[540px] flex-1 overflow-y-auto px-5 py-5">
                 <button
                   type="button"
-                  onClick={() => setBookingFor(null)}
+                  onClick={() => setRequestFor(null)}
                   className="inline-flex items-center gap-1.5 text-xs text-[#9db3a5] transition-colors hover:text-[#4ade80]"
                 >
                   <ArrowLeft size={13} />
                   Back
                 </button>
                 <p className="mt-3 text-lg font-semibold tracking-[-0.03em] text-[#e9f4ec]">
-                  Book service
+                  Request service
                 </p>
                 <p className="mt-1 flex items-center gap-2 text-xs text-[#9db3a5]">
                   <Bike size={13} className="text-[#4ade80]" />
-                  {bikeById(bookingFor).brand} {bikeById(bookingFor).model} ·{" "}
-                  {bikeById(bookingFor).serial}
+                  {bikeById(requestFor).brand} {bikeById(requestFor).model} ·{" "}
+                  {bikeById(requestFor).serial}
                 </p>
                 <p className="mt-1 text-xs text-[#7d8f84]">
-                  {bikeById(bookingFor).specs}
+                  {bikeById(requestFor).specs}
                 </p>
                 <div className="mt-4 space-y-2">
                   {services.map((s) => (
@@ -363,7 +352,7 @@ export default function MyBikeDemo() {
                     </button>
                   ))}
                 </div>
-                <p className="mb-2 mt-5 text-xs font-medium text-[#d9ecdf]">Pick a day</p>
+                <p className="mb-2 mt-5 text-xs font-medium text-[#d9ecdf]">Pick a preferred day</p>
                 <div className="flex gap-2">
                   {dates.map((d) => (
                     <button
@@ -380,7 +369,7 @@ export default function MyBikeDemo() {
                     </button>
                   ))}
                 </div>
-                <p className="mb-2 mt-4 text-xs font-medium text-[#d9ecdf]">Pick a time</p>
+                <p className="mb-2 mt-4 text-xs font-medium text-[#d9ecdf]">Pick a preferred time</p>
                 <div className="flex gap-2">
                   {times.map((t) => (
                     <button
@@ -400,21 +389,21 @@ export default function MyBikeDemo() {
                 <button
                   type="button"
                   onClick={() => {
-                    const booking: Booking = {
-                      bikeId: bookingFor,
+                    const request: ServiceRequest = {
+                      bikeId: requestFor,
                       service: service.name,
                       price: service.price,
                       date,
                       time,
                     };
-                    setBookings((prev) => [booking, ...prev]);
-                    setJustBooked(booking);
-                    setBookingFor(null);
+                    setRequests((prev) => [request, ...prev]);
+                    setJustRequested(request);
+                    setRequestFor(null);
                   }}
                   className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#4ade80] bg-[#4ade80] px-5 py-3 text-sm font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
                 >
                   <CalendarCheck size={15} />
-                  Confirm booking
+                  Send service request
                 </button>
               </div>
             ) : (
@@ -446,7 +435,7 @@ export default function MyBikeDemo() {
                       </div>
                       <div className="mt-4 space-y-3">
                         {visibleCatalog.map((bike) => {
-                          const status = statusOf(bike.id);
+                          const owned = hasBike(bike.id);
                           return (
                             <article
                               key={bike.id}
@@ -476,31 +465,19 @@ export default function MyBikeDemo() {
                                   price(bike.price)
                                 )}
                               </p>
-                              {status ? (
+                              {owned ? (
                                 <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[#4ade80]">
                                   <CheckCircle2 size={14} />
-                                  {status === "owned"
-                                    ? "In My Bikes — service alerts on"
-                                    : "In My Bikes — sale alerts on"}
+                                  In My Bikes — service alerts on
                                 </p>
                               ) : (
-                                <div className="mt-3 flex gap-2">
-                                  <button
-                                    type="button"
-                                    onClick={() => addBike(bike.id, "owned")}
-                                    className="flex-1 rounded-full border border-[#4ade80] bg-[#4ade80] px-3 py-2 text-xs font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
-                                  >
-                                    I own this
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => addBike(bike.id, "watching")}
-                                    className="flex-1 rounded-full border border-[#2b4234] bg-[#0e1a12] px-3 py-2 text-xs font-medium text-[#d9ecdf] transition-colors hover:border-[#4ade80]"
-                                  >
-                                    <Heart size={12} className="mr-1 inline" />
-                                    Want it
-                                  </button>
-                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => addBike(bike.id)}
+                                  className="mt-3 w-full rounded-full border border-[#4ade80] bg-[#4ade80] px-3 py-2 text-xs font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
+                                >
+                                  I own this
+                                </button>
                               )}
                               <a
                                 href={bike.shopUrl}
@@ -524,8 +501,8 @@ export default function MyBikeDemo() {
                         My Bikes
                       </p>
                       <p className="mt-1 text-xs leading-5 text-[#9db3a5]">
-                        Bikes you own and bikes you want — sale and service
-                        alerts follow each one.
+                        Your bikes — service requests and reminders follow each
+                        one.
                       </p>
                       {myBikes.length === 0 ? (
                         <div className="mt-6 rounded-3xl border border-dashed border-[#2b4234] px-5 py-8 text-center">
@@ -536,12 +513,12 @@ export default function MyBikeDemo() {
                         </div>
                       ) : (
                         <div className="mt-4 space-y-3">
-                          {myBikes.map((mine) => {
-                            const bike = bikeById(mine.id);
+                          {myBikes.map((id) => {
+                            const bike = bikeById(id);
                             return (
                               <article
-                                key={mine.id}
-                                data-testid={`mybike-${mine.id}`}
+                                key={id}
+                                data-testid={`mybike-${id}`}
                                 className="rounded-3xl border border-[#223128] bg-[#10160f] px-4 py-4"
                               >
                                 <p className="text-sm font-semibold text-[#e9f4ec]">
@@ -566,28 +543,17 @@ export default function MyBikeDemo() {
                                   Serial {bike.serial} · Bought {bike.purchased}
                                 </p>
                                 <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#4ade80]">
-                                  {mine.status === "owned" ? (
-                                    <>
-                                      <Wrench size={13} />
-                                      Owned — service alerts on
-                                    </>
-                                  ) : (
-                                    <>
-                                      <Tag size={13} />
-                                      Watching — sale alerts on
-                                    </>
-                                  )}
+                                  <Wrench size={13} />
+                                  Owned — service alerts on
                                 </p>
-                                {mine.status === "owned" && (
-                                  <button
-                                    type="button"
-                                    onClick={() => setBookingFor(mine.id)}
-                                    className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#4ade80] bg-[#4ade80] px-3 py-2 text-xs font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
-                                  >
-                                    <Wrench size={13} />
-                                    Book service
-                                  </button>
-                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => setRequestFor(id)}
+                                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#4ade80] bg-[#4ade80] px-3 py-2 text-xs font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
+                                >
+                                  <Wrench size={13} />
+                                  Request service
+                                </button>
                                 <a
                                   href={bike.shopUrl}
                                   target="_blank"
@@ -599,7 +565,7 @@ export default function MyBikeDemo() {
                                 </a>
                                 <button
                                   type="button"
-                                  onClick={() => removeBike(mine.id)}
+                                  onClick={() => removeBike(id)}
                                   className="mt-3 text-xs text-[#7d8f84] underline-offset-2 transition-colors hover:text-[#e9ecdf] hover:underline"
                                 >
                                   Remove
@@ -618,7 +584,7 @@ export default function MyBikeDemo() {
                         Notifications
                       </p>
                       <p className="mt-1 text-xs leading-5 text-[#9db3a5]">
-                        Sale and service alerts for your bikes — sent to {email || "your email"}.
+                        Service reminders for your bikes — sent to {email || "your email"}.
                       </p>
                       <div className="mt-4 space-y-3">
                         {alerts.map((alert, i) => (
@@ -626,9 +592,7 @@ export default function MyBikeDemo() {
                             key={i}
                             className="flex items-start gap-3 rounded-3xl border border-[#223128] bg-[#10160f] px-4 py-3.5"
                           >
-                            {alert.icon === "tag" ? (
-                              <Tag size={15} className="mt-0.5 flex-shrink-0 text-[#4ade80]" />
-                            ) : alert.icon === "wrench" ? (
+                            {alert.icon === "wrench" ? (
                               <Wrench size={15} className="mt-0.5 flex-shrink-0 text-[#4ade80]" />
                             ) : (
                               <Mail size={15} className="mt-0.5 flex-shrink-0 text-[#4ade80]" />
@@ -646,30 +610,35 @@ export default function MyBikeDemo() {
                         Shop inbox
                       </p>
                       <p className="mt-1 text-xs leading-5 text-[#9db3a5]">
-                        What the shop receives — every booking arrives as an
-                        email with the customer and bike details included.
+                        What the shop receives — every request arrives as an
+                        email with the customer and bike details included. The
+                        shop decides the drop-off time.
                       </p>
-                      {bookings.length === 0 ? (
+                      {requests.length === 0 ? (
                         <div className="mt-6 rounded-3xl border border-dashed border-[#2b4234] px-5 py-8 text-center">
                           <Store size={24} className="mx-auto text-[#4ade80]" />
                           <p className="mt-3 text-sm text-[#9db3a5]">
-                            No bookings yet. Book a service from My Bikes and
+                            No requests yet. Request a service from My Bikes and
                             it will appear here.
                           </p>
                         </div>
                       ) : (
                         <div className="mt-4 space-y-3">
-                          {bookings.map((booking, i) => (
-                            <div key={i} data-testid={`shop-booking-${i}`}>
+                          {requests.map((request, i) => (
+                            <div key={i} data-testid={`shop-request-${i}`}>
                               <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-[#4ade80]">
                                 <span className="rounded-full bg-[#4ade80]/15 px-2 py-0.5 text-[11px] font-semibold">
                                   NEW
                                 </span>
-                                Service booking · {booking.date} at {booking.time}
+                                Service request · Awaiting confirmation
                               </p>
-                              <BookingEmail
-                                bike={bikeById(booking.bikeId)}
-                                booking={booking}
+                              <p className="mb-2 text-xs text-[#9db3a5]">
+                                Preferred: {request.date} at {request.time} ·{" "}
+                                {request.service} ({request.price})
+                              </p>
+                              <RequestEmail
+                                bike={bikeById(request.bikeId)}
+                                request={request}
                                 name={name}
                                 email={email}
                               />
@@ -711,9 +680,9 @@ export default function MyBikeDemo() {
                             {alerts.length}
                           </span>
                         )}
-                        {t.id === "shop" && bookings.length > 0 && (
+                        {t.id === "shop" && requests.length > 0 && (
                           <span className="absolute -right-2 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#4ade80] text-[9px] font-bold text-[#0a0e0c]">
-                            {bookings.length}
+                            {requests.length}
                           </span>
                         )}
                       </span>
@@ -740,11 +709,11 @@ export default function MyBikeDemo() {
               </li>
               <li className="flex items-start gap-3 text-sm leading-6 text-[#9db3a5]">
                 <CheckCircle2 size={16} className="mt-0.5 flex-shrink-0 text-[#4ade80]" />
-                Book a service in one tap — the shop gets your bike&apos;s full specs by email.
+                Request a service in one tap — the shop confirms your drop-off time.
               </li>
               <li className="flex items-start gap-3 text-sm leading-6 text-[#9db3a5]">
                 <CheckCircle2 size={16} className="mt-0.5 flex-shrink-0 text-[#4ade80]" />
-                The shop sees every booking in its inbox — no long emails to read.
+                The shop sees every request in its inbox — no long emails to read.
               </li>
             </ul>
             <p className="mt-6 text-sm leading-7 text-[#7d8f84]">
