@@ -5,6 +5,7 @@ import Process from "./components/Process";
 import Pricing from "./components/Pricing";
 import WhyMe from "./components/WhyMe";
 import Faq from "./components/Faq";
+import InquiryForm from "./components/InquiryForm";
 import Experience from "./components/Experience";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
@@ -21,6 +22,7 @@ export default function Home() {
       <Pricing />
       <WhyMe />
       <Faq />
+      <InquiryForm />
       <Experience />
       <Skills />
       <Projects />

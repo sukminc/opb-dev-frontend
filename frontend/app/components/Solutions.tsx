@@ -5,14 +5,22 @@ import {
   CalendarCheck,
   CalendarClock,
   CreditCard,
+  Dumbbell,
   Eye,
+  Flower2,
   Gift,
+  Hammer,
+  PawPrint,
   QrCode,
   Repeat,
+  Scissors,
+  Shirt,
   Smartphone,
   Snowflake,
   Tags,
+  UtensilsCrossed,
   Wallet,
+  Wrench,
 } from "lucide-react";
 
 const scenarios = [
@@ -37,6 +45,65 @@ const scenarios = [
       { icon: CalendarClock, text: "Online booking for 1–4 hr detailing jobs." },
       { icon: Snowflake, text: "Winter is peak season — road salt — so a salt-season membership sells itself." },
     ],
+  },
+];
+
+const moreScenarios = [
+  {
+    icon: Scissors,
+    label: "Scenario 3",
+    title: "Barbershop / salon",
+    hook: "Is my barber free right now?",
+    points: ["Live chair status", "Online booking", "No-show deposit"],
+  },
+  {
+    icon: Shirt,
+    label: "Scenario 4",
+    title: "Dry cleaner",
+    hook: "Is my suit ready?",
+    points: ["Garment tracking", "Ready alerts", "Weekly pickup subscription"],
+  },
+  {
+    icon: Wrench,
+    label: "Scenario 5",
+    title: "Auto repair shop",
+    hook: "What did you do to my car?",
+    points: ["Service history by plate", "Maintenance reminders", "Photo inspection + in-app approval"],
+  },
+  {
+    icon: PawPrint,
+    label: "Scenario 6",
+    title: "Pet grooming",
+    hook: "When's my dog's next cut?",
+    points: ["Booking", "Vaccination reminders", "Before / after photos"],
+  },
+  {
+    icon: UtensilsCrossed,
+    label: "Scenario 7",
+    title: "Small restaurant",
+    hook: "Keep the 30%.",
+    points: ["Own ordering", "Loyalty points", "Pickup pre-orders"],
+  },
+  {
+    icon: Dumbbell,
+    label: "Scenario 8",
+    title: "Martial arts / fitness studio",
+    hook: "Who's coming tonight?",
+    points: ["Class booking", "Membership freeze", "Belt & progress tracking"],
+  },
+  {
+    icon: Flower2,
+    label: "Scenario 9",
+    title: "Florist",
+    hook: "Never miss an anniversary.",
+    points: ["Occasion reminders", "Flower subscription", "Delivery tracking"],
+  },
+  {
+    icon: Hammer,
+    label: "Scenario 10",
+    title: "Repair shop",
+    hook: "Is it fixed yet?",
+    points: ["Ticket tracking", "Ready alerts", "Quote approval + warranty"],
   },
 ];
 
@@ -127,8 +194,8 @@ export default function Solutions() {
 
         <p className="mt-4 max-w-2xl text-sm leading-7 text-[#9db3a5]">
           Booking, payment, and membership systems for local shops — the same
-          data-quality discipline I bring to QA work. The two scenarios below
-          are plans, not client work.
+          data-quality discipline I bring to QA work. The scenarios below are
+          plans, not client work.
         </p>
 
         <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#23402e] bg-[#12241a] px-3 py-1.5 text-xs font-medium text-[#d9ecdf]">
@@ -193,13 +260,50 @@ export default function Solutions() {
           ))}
         </div>
 
+        <h3 className="mt-12 text-xl font-semibold tracking-[-0.03em] text-[#e9f4ec]">
+          More scenarios.
+        </h3>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-[#9db3a5]">
+          The same system, fitted to a different shop. Every one of these is
+          a business that could run on an app today — and doesn&apos;t yet.
+        </p>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {moreScenarios.map((scenario) => (
+            <div
+              key={scenario.label}
+              className="rounded-[1.5rem] border border-[#223128] bg-[linear-gradient(180deg,rgba(18,26,20,0.96),rgba(11,17,13,0.94))] p-5"
+            >
+              <div className="flex items-center gap-3">
+                <scenario.icon size={18} className="flex-shrink-0 text-[#4ade80]" />
+                <p className="text-sm font-semibold text-[#e9f4ec]">
+                  {scenario.label} — {scenario.title}
+                </p>
+              </div>
+              <p className="mt-3 text-sm italic leading-6 text-[#d9ecdf]">
+                “{scenario.hook}”
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {scenario.points.map((point) => (
+                  <span
+                    key={point}
+                    className="rounded-full border border-[#23402e] bg-[#12241a] px-2.5 py-1 text-[11px] text-[#9db3a5]"
+                  >
+                    {point}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
         <p className="mt-8 text-sm leading-7 text-[#9db3a5]">
           Have a shop that could use this?{" "}
           <a
-            href="mailto:sukminc@gmail.com"
+            href="#contact"
             className="text-[#4ade80] transition-colors hover:text-[#22c55e]"
           >
-            sukminc@gmail.com
+            Tell me about it below.
           </a>
         </p>
       </div>

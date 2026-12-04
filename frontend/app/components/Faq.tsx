@@ -55,11 +55,11 @@ export default function Faq() {
             your time today. I&apos;ll tell you honestly whether I can help.
           </p>
           <a
-            href="mailto:sukminc@gmail.com"
+            href="#contact"
             className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-[#4ade80] bg-[#4ade80] px-5 py-3 text-sm font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
           >
             <Mail size={15} />
-            sukminc@gmail.com
+            Send an inquiry
           </a>
           <p className="mt-4 text-xs text-[#7d8f84]">Toronto, Canada · English / 한국어</p>
         </div>

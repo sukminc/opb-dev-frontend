@@ -42,11 +42,11 @@ export default function Hero() {
             <ArrowRight size={16} />
           </a>
           <a
-            href="mailto:sukminc@gmail.com"
+            href="#contact"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-[#2b4234] bg-[#0e1a12] px-5 py-3 text-sm font-medium text-[#d9ecdf] transition-colors hover:border-[#4ade80]"
           >
             <Mail size={15} />
-            Email Chris
+            Get in touch
           </a>
         </div>
 

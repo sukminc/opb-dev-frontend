@@ -23,4 +23,18 @@ test.describe("Solutions-first homepage", () => {
     await expect(page.locator("#faq")).toContainText("Do you take a cut of my sales?");
     await expect(page.locator("a[href='#pricing']").first()).toBeVisible();
   });
+
+  test("all ten scenarios and the inquiry form render", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(page.locator("#solutions")).toContainText("Scenario 3 — Barbershop / salon");
+    await expect(page.locator("#solutions")).toContainText("Scenario 7 — Small restaurant");
+    await expect(page.locator("#solutions")).toContainText("Scenario 10 — Repair shop");
+    await expect(page.locator("#solutions")).toContainText("More scenarios.");
+    await expect(page.locator("#contact")).toContainText("Tell me how your shop runs.");
+    await expect(page.locator("#contact form")).toBeVisible();
+    await expect(page.locator("#contact select[name='business']")).toBeVisible();
+    await expect(page.locator("#contact textarea[name='message']")).toBeVisible();
+    await expect(page.locator("#contact button[type='submit']")).toContainText("Send inquiry");
+  });
 });
