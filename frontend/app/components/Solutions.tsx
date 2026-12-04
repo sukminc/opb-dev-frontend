@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -23,10 +24,16 @@ import {
   Wrench,
 } from "lucide-react";
 
-const scenarios = [
+const scenarios: {
+  label: string;
+  title: string;
+  demoHref?: string;
+  points: { icon: LucideIcon; text: string }[];
+}[] = [
   {
     label: "Scenario 1",
     title: "A local bike shop",
+    demoHref: "/demo/my-bike",
     points: [
       { icon: CalendarCheck, text: "Online booking — book, pay a deposit, get reminders." },
       { icon: Tags, text: "Clean vendor catalog — one naming rule for every size." },
@@ -233,6 +240,16 @@ export default function Solutions() {
                   </li>
                 ))}
               </ul>
+
+              {scenario.demoHref && (
+                <a
+                  href={scenario.demoHref}
+                  className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-[#4ade80] bg-[#4ade80] px-5 py-3 text-sm font-semibold text-[#0a0e0c] transition-colors hover:bg-[#22c55e]"
+                >
+                  Try the interactive demo
+                  <ArrowRight size={16} />
+                </a>
+              )}
             </div>
           ))}
         </div>
