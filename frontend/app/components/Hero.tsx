@@ -1,17 +1,20 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Briefcase, DatabaseZap, MapPin } from "lucide-react";
 
 const signals = [
   {
+    icon: Briefcase,
     label: "Experience",
     value: "10+ years",
     detail: "QA, SDET / test automation, and data quality — Expedia, QA Consultants, theScore.",
   },
   {
+    icon: DatabaseZap,
     label: "Most recently",
     value: "Data QA Architect",
     detail: "theScore (2023–2025) — Airflow QA regression framework promoted to production; SOX-facing reconciliation.",
   },
   {
+    icon: MapPin,
     label: "Based in",
     value: "Toronto, Canada",
     detail: "Open to Toronto/GTA and Canada-remote roles. Korean (native) · English (fluent).",
@@ -85,7 +88,8 @@ export default function Hero() {
               key={signal.label}
               className="rounded-[1.5rem] border border-[#223128] bg-[linear-gradient(180deg,rgba(18,26,20,0.96),rgba(11,17,13,0.94))] p-5"
             >
-              <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#4ade80]">
+              <p className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.18em] text-[#4ade80]">
+                <signal.icon size={13} />
                 {signal.label}
               </p>
               <p className="mt-3 text-[1.05rem] font-semibold tracking-[-0.04em] text-[#e9f4ec]">
