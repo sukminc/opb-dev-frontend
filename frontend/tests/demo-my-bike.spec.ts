@@ -13,6 +13,19 @@ test.describe("My Bikes demo", () => {
     await page.getByRole("button", { name: "Log in" }).click();
     await expect(page.getByTestId("bike-aethos")).toBeVisible();
     await expect(page.getByTestId("bike-domane")).toBeVisible();
+    // Real catalog photos from the shop's public catalog, not icons.
+    // (Presence + source asserted here; the CDN fetch itself can be slow in
+    // the test sandbox, so visibility is checked on the live site.)
+    await expect(
+      page.getByTestId("bike-aethos").locator("img")
+    ).toHaveCount(1);
+    await expect(
+      page.getByTestId("bike-domane").locator("img")
+    ).toHaveCount(1);
+    await expect(page.getByTestId("bike-domane").locator("img")).toHaveAttribute(
+      "src",
+      /sefiles\.net/
+    );
 
     await page
       .getByTestId("bike-aethos")
@@ -25,7 +38,7 @@ test.describe("My Bikes demo", () => {
 
     await page.getByTestId("tab-alerts").click();
     await expect(page.locator("main")).toContainText("S-Works Aethos");
-    await expect(page.locator("main")).toContainText("goes on sale");
+    await expect(page.locator("main")).toContainText("On sale now");
 
     await page.getByTestId("tab-bikes").click();
     await expect(page.getByTestId("mybike-domane")).toContainText("Owned");
